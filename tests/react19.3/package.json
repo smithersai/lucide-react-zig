@@ -1,0 +1,10 @@
+{
+  "name": "lucide-19-3-fixtures",
+  "private": true,
+  "dependencies": {
+    "lucide-react": "1.94.0",
+    "lucide-legacy": "npm:lucide-react@0.574.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
