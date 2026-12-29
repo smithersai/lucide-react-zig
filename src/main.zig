@@ -68,7 +68,7 @@ pub fn main(init: std.process.Init) !u8 {
         return 2;
     };
     var outbuf: [4096]u8 = undefined;
-    var out = std.Io.File.stdout().writer(init.io, &outbuf);
+    var out = std.Io.File.stdout().writerStreaming(init.io, &outbuf);
     try out.interface.writeAll(svg);
     try out.interface.writeByte('\n');
     try out.interface.flush();

@@ -40,6 +40,20 @@ Lookup is case-sensitive and never crosses releases.
 | 1.28.0 | 19.2.7 | [34 names](tests/1.28.0.txt) |
 | 1.94.0 | 19.3.1 | [15 names](tests/1.94.0.txt) |
 
+## Write several icons to one file
+
+Run the commands in order when they share an output file. A grouped
+redirect opens the file once. Each command starts at the position left
+by the preceding command. Use `>>` to append from a later shell command.
+
+After `zig build`, run `sh tests/redirection.sh` from the repository root.
+It compares a group of two commands and an append with the same three
+results saved independently. Success is silent. The check uses a temporary
+directory and removes it on exit. Repeat it after upgrading before using
+grouped output. To roll back, restore the old revision and build again.
+With the older executable, save each result separately and concatenate
+the files in order.
+
 ## Use the Zig library
 
 In an empty directory next to `lucide-react-zig`, run `zig init`. Add
